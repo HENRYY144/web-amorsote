@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti · Con amor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1a0f0c;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            position: relative;
+            overflow-x: hidden;
+            color: #edd9ce;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(210, 150, 120, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(180, 120, 100, 0.1) 0%, transparent 55%),
+                        linear-gradient(145deg, #1e130f 0%, #2c1b15 100%);
+            z-index: -2;
+        }
+
+        .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+
+        .star {
+            position: absolute;
+            background: rgba(255, 220, 200, 0.25);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-25px) scale(1.2); opacity: 0.7; }
+            100% { transform: translateY(0) scale(1); opacity: 0.2; }
+        }
+
+        /* PANTALLA DE INICIO (CORAZÓN) */
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #1a0f0c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #intro.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #intro .intro-tip {
+            position: absolute;
+            bottom: 12%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #c9a690;
+            opacity: 0.85;
+            animation: latidoTexto 2s infinite ease-in-out;
+            padding: 0 1rem;
+        }
+
+        @keyframes latidoTexto {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+        }
+
+        .corazon-inicial {
+            font-size: 4.2rem;
+            color: #d48d7a;
+            line-height: 1;
+            filter: drop-shadow(0 0 18px rgba(210, 120, 90, 0.7));
+            animation: latidoSuave 1.6s infinite ease-in-out;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform;
+        }
+
+        @keyframes latidoSuave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .pulso {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(230, 150, 120, 0.6);
+            pointer-events: none;
+            animation: onda 0.7s ease-out forwards;
+        }
+
+        @keyframes onda {
+            0% { transform: scale(0.4); opacity: 0.9; }
+            100% { transform: scale(3.2); opacity: 0; }
+        }
+
+        /* CONTENIDO */
+        .contenido {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        .contenido.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 245, 240, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 190, 170, 0.2);
+            border-radius: 48px 16px 48px 16px;
+            padding: 3rem 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6),
+                        0 0 0 1px rgba(220, 170, 150, 0.1) inset;
+            text-align: center;
+            animation: fadeUp 1.4s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+            color: #d9b8a4;
+            font-size: 1.1rem;
+            letter-spacing: 8px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+        }
+
+        .ornament span {
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d9b8a4, transparent);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: #f5e1d6;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 15px rgba(255, 180, 140, 0.4);
+            line-height: 1.2;
+        }
+
+        h1 em { font-style: italic; color: #e8c5b0; font-weight: 300; }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #c9b1a2;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(210, 170, 150, 0.25);
+            padding-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        .heart-icon {
+            font-size: 2rem;
+            color: #d48d7a;
+            margin: 0.6rem 0 0.4rem 0;
+            animation: pulse 3s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(210, 130, 100, 0.5));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        .frases {
+            margin: 1.5rem 0 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .frase {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            font-style: italic;
+            color: #edd9ce;
+            padding: 0.8rem 1.2rem;
+            border-left: 2px solid rgba(210, 150, 120, 0.4);
+            text-align: left;
+            background: rgba(255, 240, 230, 0.02);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .carrusel-wrap {
+            position: relative;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+
+        .galeria {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding: 0.8rem 0.2rem;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .galeria::-webkit-scrollbar { display: none; }
+
+        .foto-slide {
+            flex: 0 0 100%;
+            height: 420px;
+            scroll-snap-align: center;
+            border-radius: 20px;
+            border: 1px solid rgba(230, 190, 170, 0.35);
+            box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .foto-slide::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.45);
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        .foto-slide img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(210, 150, 120, 0.28);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(230, 180, 160, 0.45);
+            color: #f5e1d6;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .arrow:hover {
+            background: rgba(210, 150, 120, 0.55);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-left { left: -10px; }
+        .arrow-right { right: -10px; }
+
+        .dots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-bottom: 1.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(210, 170, 150, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #d48d7a;
+            transform: scale(1.3);
+            box-shadow: 0 0 8px rgba(210, 130, 100, 0.7);
+        }
+
+        .carrusel-hint {
+            font-size: 0.75rem;
+            color: #a88a7a;
+            letter-spacing: 2px;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .video-box { margin: 1.5rem auto; max-width: 100%; }
+
+        video {
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid rgba(230, 190, 170, 0.25);
+            box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.8);
+        }
+
+        .seccion-titulo {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #c9a690;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+            margin: 2rem 0 0.5rem 0;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            color: #e3c2ae;
+            font-style: italic;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(220, 180, 160, 0.3);
+            display: inline-block;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 100;
+            background: rgba(210, 150, 120, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 180, 160, 0.4);
+            color: #f0d6c8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .music-btn:hover {
+            background: rgba(210, 150, 120, 0.3);
+            transform: scale(1.05);
+        }
+
+        .corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-color: rgba(210, 170, 150, 0.25);
+            border-style: solid;
+        }
+
+        .corner-tl { top: 20px; left: 20px; border-width: 1px 0 0 1px; border-radius: 20px 0 0 0; }
+        .corner-br { bottom: 20px; right: 20px; border-width: 0 1px 1px 0; border-radius: 0 0 20px 0; }
+
+        @media (max-width: 600px) {
+            .card { padding: 2rem 1.2rem; border-radius: 32px 8px 32px 8px; }
+            h1 { font-size: 2.3rem; }
+            .frase { font-size: 1rem; }
+            .foto-slide { height: 300px; }
+            .arrow { width: 36px; height: 36px; font-size: 1.1rem; }
+            .arrow-left { left: 0; }
+            .arrow-right { right: 0; }
+            .signature { font-size: 1.2rem; padding-left: 1rem; padding-right: 1rem; }
+            .corazon-inicial { font-size: 3.4rem; }
+            .dot { width: 6px; height: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PANTALLA INICIAL: CORAZÓN -->
+    <div id="intro">
+        <div class="corazon-inicial" id="corazonInicial">❤</div>
+        <div class="intro-tip" id="introTip">Toca el corazón</div>
+    </div>
+
+    <!-- RESTO DE LA PÁGINA -->
+    <div class="contenido" id="contenido">
+        <div class="stars" id="stars"></div>
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-br"></div>
+
+        <div class="card">
+            <div class="ornament"><span></span> ✦ <span></span></div>
+
+            <h1>Para <em>ti</em></h1>
+            <div class="subtitle">Con todo mi amor</div>
+            <div class="heart-icon">❤</div>
+
+            <div class="frases">
+                <div class="frase">“Eres la luz que ilumina mis días y la calma que abraza mis noches.”</div>
+                <div class="frase">“Contigo hasta el silencio suena bonito.”</div>
+                <div class="frase">“Mi lugar favorito en el mundo es a tu lado.”</div>
+                <div class="frase">“Cada día a tu lado es mi recuerdo favorito.”</div>
+            </div>
+
+            <!-- FOTOS (18 fotos) -->
+            <div class="seccion-titulo">Nuestros momentos</div>
+            <div class="carrusel-wrap">
+                <button class="arrow arrow-left" id="prevBtn" aria-label="Anterior">‹</button>
+                <div class="galeria" id="carrusel">
+                    <div class="foto-slide" style="--bg: url('fotos/1.jpeg')"><img src="fotos/1.jpeg" alt="Momento 1"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/2.jpeg')"><img src="fotos/2.jpeg" alt="Momento 2"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/3.jpeg')"><img src="fotos/3.jpeg" alt="Momento 3"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/4.jpeg')"><img src="fotos/4.jpeg" alt="Momento 4"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/5.jpeg')"><img src="fotos/5.jpeg" alt="Momento 5"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/6.jpeg')"><img src="fotos/6.jpeg" alt="Momento 6"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/7.jpeg')"><img src="fotos/7.jpeg" alt="Momento 7"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/8.jpeg')"><img src="fotos/8.jpeg" alt="Momento 8"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/9.jpeg')"><img src="fotos/9.jpeg" alt="Momento 9"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/10.jpeg')"><img src="fotos/10.jpeg" alt="Momento 10"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/11.jpeg')"><img src="fotos/11.jpeg" alt="Momento 11"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/12.jpeg')"><img src="fotos/12.jpeg" alt="Momento 12"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/13.jpeg')"><img src="fotos/13.jpeg" alt="Momento 13"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/14.jpeg')"><img src="fotos/14.jpeg" alt="Momento 14"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/15.jpeg')"><img src="fotos/15.jpeg" alt="Momento 15"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/16.jpeg')"><img src="fotos/16.jpeg" alt="Momento 16"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/17.jpeg')"><img src="fotos/17.jpeg" alt="Momento 17"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/18.jpeg')"><img src="fotos/18.jpeg" alt="Momento 18"></div>
+                </div>
+                <button class="arrow arrow-right" id="nextBtn" aria-label="Siguiente">›</button>
+            </div>
+            <div class="dots" id="dots"></div>
+            <div class="carrusel-hint">← Desliza o usa las flechas →</div>
+
+            <!-- VIDEO mi_amor.mp4 -->
+            <div class="seccion-titulo">Un recuerdo en movimiento</div>
+            <div class="video-box">
+                <video controls poster="fotos/1.jpeg">
+                    <source src="videos/mi_amor.mp4" type="video/mp4">
+                    Tu navegador no soporta video.
+                </video>
+            </div>
+
+            <div class="signature">Siempre tuyo,</div>
+            <div style="font-size:1.1rem; color:#c9a690; letter-spacing:2px; margin-top:0.6rem; font-family:'Arial',sans-serif; font-weight:300;">
+                ✦ &nbsp; AMOR ETERNO &nbsp; ✦
+            </div>
+        </div>
+    </div>
+
+    <!-- MÚSICA amorsote.mp3 -->
+    <audio id="musica" loop>
+        <source src="musica/amorsote.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn">♪ Activar música</button>
+
+    <script>
+        // ====== PANTALLA DEL CORAZÓN ======
+        const intro = document.getElementById('intro');
+        const corazon = document.getElementById('corazonInicial');
+        const introTip = document.getElementById('introTip');
+        const contenido = document.getElementById('contenido');
+
+        let toques = 0;
+        const MAX_TOQUES = 5;
+
+        intro.addEventListener('click', (e) => {
+            toques++;
+
+            const pulso = document.createElement('div');
+            pulso.classList.add('pulso');
+            pulso.style.left = (e.clientX - 60) + 'px';
+            pulso.style.top = (e.clientY - 60) + 'px';
+            intro.appendChild(pulso);
+            setTimeout(() => pulso.remove(), 700);
+
+            const escala = 1 + toques * 0.55;
+            corazon.style.transform = `scale(${escala})`;
+
+            const frasesToque = [
+                'Toca el corazón',
+                'Un poco más...',
+                'Casi...',
+                'Sigue tocando ❤',
+                '¡Último toque!'
+            ];
+            introTip.textContent = frasesToque[Math.min(toques, frasesToque.length - 1)];
+
+            if (toques >= MAX_TOQUES) {
+                setTimeout(() => {
+                    intro.classList.add('oculto');
+                    contenido.classList.add('visible');
+                }, 250);
+            }
+        });
+
+        // ====== ESTRELLAS ======
+        (function() {
+            const container = document.getElementById('stars');
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 8 + 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 12 + 's';
+                star.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                star.style.opacity = Math.random() * 0.4 + 0.1;
+                star.style.background = Math.random() > 0.5
+                    ? 'rgba(230, 170, 150, 0.3)'
+                    : 'rgba(255, 220, 200, 0.25)';
+                container.appendChild(star);
+            }
+        })();
+
+        // ====== MÚSICA ======
+        const audio = document.getElementById('musica');
+        const musicBtn = document.getElementById('musicBtn');
+        musicBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.textContent = '❚❚ Pausar música';
+            } else {
+                audio.pause();
+                musicBtn.textContent = '♪ Activar música';
+            }
+        });
+
+        // ====== CARRUSEL (18 fotos automático) ======
+        const carrusel = document.getElementById('carrusel');
+        const dotsContainer = document.getElementById('dots');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slides = carrusel.querySelectorAll('.foto-slide');
+        const total = slides.length;
+        let current = 0;
+
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => irA(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.querySelectorAll('.dot');
+
+        function actualizarDots(index) {
+            dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            current = index;
+        }
+
+        function irA(index) {
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+            carrusel.scrollTo({
+                left: slides[index].offsetLeft - carrusel.offsetLeft,
+                behavior: 'smooth'
+            });
+            actualizarDots(index);
+        }
+
+        prevBtn.addEventListener('click', () => irA(current - 1));
+        nextBtn.addEventListener('click', () => irA(current + 1));
+
+        let timeout;
+        carrusel.addEventListener('scroll', () => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                const index = Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+                actualizarDots(Math.min(index, total - 1));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
