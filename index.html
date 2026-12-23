@@ -287,6 +287,7 @@
             text-align: left;
             background: rgba(255, 240, 230, 0.02);
             border-radius: 0 12px 12px 0;
+            white-space: pre-line;
         }
 
         .carrusel-wrap {
@@ -307,19 +308,41 @@
 
         .galeria::-webkit-scrollbar { display: none; }
 
+        /* MARCO DORADO ANIMADO + LATIDO EN LAS FOTOS */
         .foto-slide {
             flex: 0 0 100%;
-            height: 420px;
+            height: 440px;
             scroll-snap-align: center;
-            border-radius: 20px;
-            border: 1px solid rgba(230, 190, 170, 0.35);
-            box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.9);
+            border-radius: 22px;
+            border: 2px solid rgba(240, 190, 130, 0.55);
+            box-shadow:
+                0 0 18px rgba(230, 160, 100, 0.35),
+                0 0 40px rgba(200, 110, 70, 0.15),
+                0 15px 35px -15px rgba(0, 0, 0, 0.9);
             background: rgba(0, 0, 0, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             position: relative;
+            animation: marcoLatido 3s infinite ease-in-out;
+        }
+
+        @keyframes marcoLatido {
+            0%, 100% {
+                border-color: rgba(240, 190, 130, 0.45);
+                box-shadow:
+                    0 0 12px rgba(230, 160, 100, 0.25),
+                    0 0 30px rgba(200, 110, 70, 0.1),
+                    0 15px 35px -15px rgba(0, 0, 0, 0.9);
+            }
+            50% {
+                border-color: rgba(255, 215, 160, 0.85);
+                box-shadow:
+                    0 0 26px rgba(240, 170, 110, 0.55),
+                    0 0 60px rgba(210, 120, 80, 0.25),
+                    0 15px 35px -15px rgba(0, 0, 0, 0.9);
+            }
         }
 
         .foto-slide::before {
@@ -343,6 +366,29 @@
             object-fit: contain;
             border-radius: 14px;
             display: block;
+            animation: fotoLatido 4s infinite ease-in-out;
+        }
+
+        @keyframes fotoLatido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.018); }
+        }
+
+        /* Frase debajo de cada foto */
+        .foto-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            padding: 1.4rem 1rem 0.9rem;
+            background: linear-gradient(to top, rgba(15, 8, 6, 0.92), transparent);
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #f3d9c8;
+            letter-spacing: 0.5px;
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
         .arrow {
@@ -410,8 +456,8 @@
         video {
             width: 100%;
             border-radius: 18px;
-            border: 1px solid rgba(230, 190, 170, 0.25);
-            box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(240, 190, 130, 0.4);
+            box-shadow: 0 0 20px rgba(230, 160, 100, 0.2), 0 15px 40px -15px rgba(0, 0, 0, 0.8);
         }
 
         .seccion-titulo {
@@ -423,6 +469,62 @@
             font-weight: 300;
             margin: 2rem 0 0.5rem 0;
         }
+
+        /* 💌 CARTA SECRETA */
+        .carta-wrap {
+            margin: 2rem 0 0.5rem 0;
+        }
+
+        .carta-btn {
+            background: rgba(210, 150, 120, 0.16);
+            border: 1px solid rgba(235, 185, 155, 0.45);
+            color: #f3d9c8;
+            padding: 0.9rem 1.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 18px rgba(220, 130, 100, 0.2);
+        }
+
+        .carta-btn:hover {
+            background: rgba(210, 150, 120, 0.34);
+            transform: scale(1.05);
+            box-shadow: 0 0 26px rgba(230, 150, 110, 0.45);
+        }
+
+        .carta {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.8s ease, opacity 0.8s ease, margin 0.6s ease;
+            margin-top: 0;
+        }
+
+        .carta.abierta {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 1.2rem;
+        }
+
+        .carta-contenido {
+            background: linear-gradient(160deg, rgba(255, 240, 228, 0.08), rgba(255, 220, 200, 0.03));
+            border: 1px solid rgba(235, 190, 160, 0.35);
+            border-radius: 18px;
+            padding: 1.8rem 1.5rem;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.85;
+            color: #f2ddd0;
+            text-align: left;
+            box-shadow: 0 0 30px rgba(200, 110, 70, 0.12) inset;
+        }
+
+        .carta-contenido p { margin-bottom: 0.9rem; }
+        .carta-contenido p:last-child { margin-bottom: 0; }
 
         .signature {
             font-size: 1.5rem;
@@ -477,7 +579,8 @@
             .card { padding: 2rem 1.2rem; border-radius: 32px 8px 32px 8px; }
             h1 { font-size: 2.3rem; }
             .frase { font-size: 1rem; }
-            .foto-slide { height: 300px; }
+            .foto-slide { height: 320px; }
+            .foto-caption { font-size: 0.85rem; padding: 1.1rem 0.7rem 0.7rem; }
             .arrow { width: 36px; height: 36px; font-size: 1.1rem; }
             .arrow-left { left: 0; }
             .arrow-right { right: 0; }
@@ -533,24 +636,78 @@
             <div class="carrusel-wrap">
                 <button class="arrow arrow-left" id="prevBtn" aria-label="Anterior">‹</button>
                 <div class="galeria" id="carrusel">
-                    <div class="foto-slide" style="--bg: url('fotos/1.jpeg')"><img src="fotos/1.jpeg" alt="Momento 1"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/2.jpeg')"><img src="fotos/2.jpeg" alt="Momento 2"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/3.jpeg')"><img src="fotos/3.jpeg" alt="Momento 3"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/4.jpeg')"><img src="fotos/4.jpeg" alt="Momento 4"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/5.jpeg')"><img src="fotos/5.jpeg" alt="Momento 5"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/6.jpeg')"><img src="fotos/6.jpeg" alt="Momento 6"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/7.jpeg')"><img src="fotos/7.jpeg" alt="Momento 7"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/8.jpeg')"><img src="fotos/8.jpeg" alt="Momento 8"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/9.jpeg')"><img src="fotos/9.jpeg" alt="Momento 9"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/10.jpeg')"><img src="fotos/10.jpeg" alt="Momento 10"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/11.jpeg')"><img src="fotos/11.jpeg" alt="Momento 11"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/12.jpeg')"><img src="fotos/12.jpeg" alt="Momento 12"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/13.jpeg')"><img src="fotos/13.jpeg" alt="Momento 13"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/14.jpeg')"><img src="fotos/14.jpeg" alt="Momento 14"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/15.jpeg')"><img src="fotos/15.jpeg" alt="Momento 15"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/16.jpeg')"><img src="fotos/16.jpeg" alt="Momento 16"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/17.jpeg')"><img src="fotos/17.jpeg" alt="Momento 17"></div>
-                    <div class="foto-slide" style="--bg: url('fotos/18.jpeg')"><img src="fotos/18.jpeg" alt="Momento 18"></div>
+                    <div class="foto-slide" style="--bg: url('fotos/1.jpeg')">
+                        <img src="fotos/1.jpeg" alt="Momento 1">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/2.jpeg')">
+                        <img src="fotos/2.jpeg" alt="Momento 2">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/3.jpeg')">
+                        <img src="fotos/3.jpeg" alt="Momento 3">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/4.jpeg')">
+                        <img src="fotos/4.jpeg" alt="Momento 4">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/5.jpeg')">
+                        <img src="fotos/5.jpeg" alt="Momento 5">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/6.jpeg')">
+                        <img src="fotos/6.jpeg" alt="Momento 6">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/7.jpeg')">
+                        <img src="fotos/7.jpeg" alt="Momento 7">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/8.jpeg')">
+                        <img src="fotos/8.jpeg" alt="Momento 8">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/9.jpeg')">
+                        <img src="fotos/9.jpeg" alt="Momento 9">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/10.jpeg')">
+                        <img src="fotos/10.jpeg" alt="Momento 10">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/11.jpeg')">
+                        <img src="fotos/11.jpeg" alt="Momento 11">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/12.jpeg')">
+                        <img src="fotos/12.jpeg" alt="Momento 12">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/13.jpeg')">
+                        <img src="fotos/13.jpeg" alt="Momento 13">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/14.jpeg')">
+                        <img src="fotos/14.jpeg" alt="Momento 14">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/15.jpeg')">
+                        <img src="fotos/15.jpeg" alt="Momento 15">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/16.jpeg')">
+                        <img src="fotos/16.jpeg" alt="Momento 16">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/17.jpeg')">
+                        <img src="fotos/17.jpeg" alt="Momento 17">
+                        <div class="foto-caption"></div>
+                    </div>
+                    <div class="foto-slide" style="--bg: url('fotos/18.jpeg')">
+                        <img src="fotos/18.jpeg" alt="Momento 18">
+                        <div class="foto-caption"></div>
+                    </div>
                 </div>
                 <button class="arrow arrow-right" id="nextBtn" aria-label="Siguiente">›</button>
             </div>
@@ -564,6 +721,19 @@
                     <source src="videos/mi_amor.mp4" type="video/mp4">
                     Tu navegador no soporta video.
                 </video>
+            </div>
+
+            <!-- 💌 CARTA SECRETA -->
+            <div class="carta-wrap">
+                <button class="carta-btn" id="cartaBtn">💌 Ábreme, tengo algo que decirte...</button>
+                <div class="carta" id="carta">
+                    <div class="carta-contenido">
+                        <p>Mi amor:</p>
+                        <p>Si estás leyendo esto es porque tocaste el corazón y llegaste hasta aquí. Quería recordarte lo mucho que significas para mí y lo agradecido que estoy con la vida por haberte encontrado.</p>
+                        <p>Cada foto, cada risa, cada momento contigo se ha convertido en mi recuerdo favorito. Gracias por tu paciencia, por tu cariño y por hacerme sentir en casa.</p>
+                        <p>Te quiero hoy, mañana y siempre. ❤️</p>
+                    </div>
+                </div>
             </div>
 
             <div class="signature">Siempre tuyo,</div>
@@ -586,6 +756,8 @@
         const corazon = document.getElementById('corazonInicial');
         const introTip = document.getElementById('introTip');
         const contenido = document.getElementById('contenido');
+        const audio = document.getElementById('musica');
+        const musicBtn = document.getElementById('musicBtn');
 
         let toques = 0;
         const MAX_TOQUES = 5;
@@ -598,10 +770,18 @@
             '¡Último toque!'
         ];
 
+        function intentarMusica() {
+            if (audio && audio.paused) {
+                audio.play().then(() => {
+                    musicBtn.textContent = '❚❚ Pausar música';
+                }).catch(() => {});
+            }
+        }
+
         intro.addEventListener('click', (e) => {
+            if (toques === 0) intentarMusica();
             toques++;
 
-            // Olas de corazones
             const cantidad = 12;
             for (let i = 0; i < cantidad; i++) {
                 const c = document.createElement('div');
@@ -629,14 +809,11 @@
                 setTimeout(() => c.remove(), 1800);
             }
 
-            // Corazón crece
             const escala = 1 + toques * 0.55;
             corazon.style.transform = `scale(${escala})`;
 
-            // Texto
             introTip.textContent = frasesToque[Math.min(toques, frasesToque.length - 1)];
 
-            // Revelar página
             if (toques >= MAX_TOQUES) {
                 setTimeout(() => {
                     intro.classList.add('oculto');
@@ -697,8 +874,6 @@
         })();
 
         // ====== MÚSICA ======
-        const audio = document.getElementById('musica');
-        const musicBtn = document.getElementById('musicBtn');
         musicBtn.addEventListener('click', () => {
             if (audio.paused) {
                 audio.play();
@@ -717,6 +892,33 @@
         const slides = carrusel.querySelectorAll('.foto-slide');
         const total = slides.length;
         let current = 0;
+
+        // 📸 FRASES PARA CADA FOTO (edita aquí tus 18 frases)
+        const frasesFotos = [
+            "esto que siento nena no va aser envano, nena te juro que cuando tomo tu mano siento que encuentro lo unico que me faltava✨",
+            "tu me viste diferente alo que me el resto de la gente quiero que te quedes para siempre y no te quieras ir de aca ❤️",
+            "juro que no habia sentido nunca algo asi siento mi corazon latiendo fuerte",
+            "Contigo hasta el silencio suena bonito",
+            "el cielo yo te podria bajar pero eso no serbiria de nada por que vos bebe sos una estrella una mujer tan bella como ella no hay❤️",
+            "tengo ganas de tenerte siempre de conoserte una y mil veses ",
+            "si te falta vida yo te la daria si un dia tu me faltas yo no se que haria por que eres el principio y el final eres tu solo tu que importa el mundo entero si lo unico que quiero eres tu mi amor❤️ ",
+            "tengo ganas que todos se enteren si existe suerte la mia es quererte",
+            "te siento conmigo en cada latido de mi corazon si me siento perdido encientro el norte con tan solo tu vos",
+            "no me importa si la vida es cirta yo te tengo a ti mi amorsote",
+            "solo contigo solo quiero estar contigo quiero detener el tiempo cuando tu me miras y yo te miro mi vida",
+            "when it gets hard you know in can get hard sometimes it is the only thing makes us feel alive we keep this love in a photograph we made these memories for ourselves where our eyes are never closinghearts are never broken",
+            "Mi persona favorita cada minuto es atu lado es genial y no hay nadie en el mundo mundial que ame mas estar contigo cada momento lo ases especial 💫",
+            "como le habalria a alguien de vos primero empezaria por tu vos por lo delicada y bruta que sos cada cosa que ases tiene tu amor, secas mis lagrimas cuando no hay nadie mas cuando no duermo por mi problema de anciedad se que no hay nadie mas que tu mi amor",
+            "me paraste el mundo con un beso contigo siento eso que no siento con nadie mas",
+            "mami si juntos solo besame si tu pasado es complicado lo vamos a solucionar si el tiempo se nos pasa lo wua parar si la gente nos miran no me importora por que somos especiales rotando en el mundo y no me sale no pensarte ni un segundo y eso que tienes te ase tan especial",
+            "todo el dias miro al cielo y pido volvernos a ver,amor ati nadie se compara tu eres la unica estoy preso de tus besos como kodak black sos un rayo de luz en esta oscuridad mi vida",
+            "dame un nuevo cielo llevate mis miedos cumpleme el deseo de aserme lo que yo aria por ti tus besos mis sueros se que son sinseros hoy tuve un sueño de que estabas y te bese y abraze y acaricie ❤️"
+        ];
+
+        slides.forEach((slide, i) => {
+            const cap = slide.querySelector('.foto-caption');
+            if (cap) cap.textContent = frasesFotos[i] || '';
+        });
 
         for (let i = 0; i < total; i++) {
             const dot = document.createElement('div');
@@ -752,6 +954,19 @@
                 const index = Math.round(carrusel.scrollLeft / carrusel.clientWidth);
                 actualizarDots(Math.min(index, total - 1));
             }, 100);
+        });
+
+        // ====== 💌 CARTA SECRETA ======
+        const cartaBtn = document.getElementById('cartaBtn');
+        const carta = document.getElementById('carta');
+
+        cartaBtn.addEventListener('click', () => {
+            carta.classList.toggle('abierta');
+            if (carta.classList.contains('abierta')) {
+                cartaBtn.textContent = '💌 Cerrar carta';
+            } else {
+                cartaBtn.textContent = '💌 Ábreme, tengo algo que decirte...';
+            }
         });
     </script>
 </body>
