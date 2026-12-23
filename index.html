@@ -582,6 +582,7 @@
             .corazon-inicial { font-size: 3.6rem; }
             .dot { width: 6px; height: 6px; }
             #intro .intro-tip { font-size: 0.95rem; }
+            .music-btn { font-size: 0.8rem; padding: 0.7rem 1rem; }
         }
     </style>
 </head>
@@ -741,6 +742,7 @@
     <audio id="musica"></audio>
 
     <button class="music-btn" id="musicBtn">♪ Activar música</button>
+    <button class="music-btn" id="nextMusicBtn" style="right: 175px;">⏭ Siguiente</button>
 
     <script>
         // ====== PANTALLA DEL CORAZÓN ======
@@ -750,8 +752,9 @@
         const contenido = document.getElementById('contenido');
         const audio = document.getElementById('musica');
         const musicBtn = document.getElementById('musicBtn');
+        const nextMusicBtn = document.getElementById('nextMusicBtn');
 
-        // 🎵 LISTA DE CANCIONES (edita aquí si añades o cambias)
+        // 🎵 PLAYLIST
         const canciones = [
             'musica/amorsote.mp3',
             'musica/Ed_Sheeran.mp3',
@@ -768,7 +771,7 @@
             audio.load();
         }
 
-        // Al terminar una canción, pasa a la siguiente
+        // Al terminar una canción, pasa sola a la siguiente
         audio.addEventListener('ended', () => {
             cargarCancion(cancionActual + 1);
             audio.play().catch(() => {});
@@ -889,7 +892,7 @@
             }
         })();
 
-        // ====== MÚSICA (botón) ======
+        // ====== MÚSICA (botón play/pausa) ======
         musicBtn.addEventListener('click', () => {
             if (audio.paused) {
                 if (!audio.src) cargarCancion(cancionActual);
@@ -900,6 +903,14 @@
                 audio.pause();
                 musicBtn.textContent = '♪ Activar música';
             }
+        });
+
+        // ====== BOTÓN SIGUIENTE CANCIÓN ======
+        nextMusicBtn.addEventListener('click', () => {
+            cargarCancion(cancionActual + 1);
+            audio.play().then(() => {
+                musicBtn.textContent = '❚❚ Pausar música';
+            }).catch(() => {});
         });
 
         // ====== CARRUSEL ======
