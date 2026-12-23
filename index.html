@@ -46,7 +46,7 @@
             100% { transform: translateY(0) scale(1); opacity: 0.2; }
         }
 
-        /* PANTALLA DE INICIO (CORAZÓN) */
+        /* ====== PANTALLA INICIAL (CORAZÓN) ====== */
         #intro {
             position: fixed;
             inset: 0;
@@ -60,6 +60,7 @@
             cursor: pointer;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
         }
 
         #intro.oculto {
@@ -74,29 +75,30 @@
             left: 0;
             right: 0;
             text-align: center;
-            font-family: 'Arial', sans-serif;
-            font-size: 0.85rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #c9a690;
-            opacity: 0.85;
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: #e8c5b0;
+            opacity: 0.9;
             animation: latidoTexto 2s infinite ease-in-out;
             padding: 0 1rem;
+            text-shadow: 0 0 12px rgba(220, 140, 110, 0.6);
         }
 
         @keyframes latidoTexto {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
         }
 
         .corazon-inicial {
-            font-size: 4.2rem;
+            font-size: 4.5rem;
             color: #d48d7a;
             line-height: 1;
-            filter: drop-shadow(0 0 18px rgba(210, 120, 90, 0.7));
+            filter: drop-shadow(0 0 20px rgba(210, 120, 90, 0.8));
             animation: latidoSuave 1.6s infinite ease-in-out;
             transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             will-change: transform;
+            z-index: 2;
         }
 
         @keyframes latidoSuave {
@@ -104,22 +106,33 @@
             50% { transform: scale(1.12); }
         }
 
-        .pulso {
+        /* Ondas de corazones */
+        .ola-corazon {
             position: absolute;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 2px solid rgba(230, 150, 120, 0.6);
+            font-size: 1.6rem;
+            color: #e8a08a;
             pointer-events: none;
-            animation: onda 0.7s ease-out forwards;
+            animation: subirCorazon 1.6s ease-out forwards;
+            opacity: 0;
+            z-index: 1;
+            filter: drop-shadow(0 0 6px rgba(220, 130, 100, 0.7));
         }
 
-        @keyframes onda {
-            0% { transform: scale(0.4); opacity: 0.9; }
-            100% { transform: scale(3.2); opacity: 0; }
+        @keyframes subirCorazon {
+            0% {
+                opacity: 0.9;
+                transform: translate(0, 0) scale(0.6) rotate(0deg);
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot));
+            }
         }
 
-        /* CONTENIDO */
+        /* ====== CONTENIDO ====== */
         .contenido {
             width: 100%;
             display: flex;
@@ -428,8 +441,9 @@
             .arrow-left { left: 0; }
             .arrow-right { right: 0; }
             .signature { font-size: 1.2rem; padding-left: 1rem; padding-right: 1rem; }
-            .corazon-inicial { font-size: 3.4rem; }
+            .corazon-inicial { font-size: 3.6rem; }
             .dot { width: 6px; height: 6px; }
+            #intro .intro-tip { font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -437,7 +451,7 @@
     <!-- PANTALLA INICIAL: CORAZÓN -->
     <div id="intro">
         <div class="corazon-inicial" id="corazonInicial">❤</div>
-        <div class="intro-tip" id="introTip">Toca el corazón</div>
+        <div class="intro-tip" id="introTip">Presiona aquí, lindura</div>
     </div>
 
     <!-- RESTO DE LA PÁGINA -->
@@ -522,28 +536,56 @@
         let toques = 0;
         const MAX_TOQUES = 5;
 
+        // Frases que van cambiando al tocar
+        const frasesToque = [
+            'Presiona aquí, lindura',
+            'Un poco más...',
+            'Casi...',
+            'Sigue tocando ❤',
+            '¡Último toque!'
+        ];
+
         intro.addEventListener('click', (e) => {
             toques++;
 
-            const pulso = document.createElement('div');
-            pulso.classList.add('pulso');
-            pulso.style.left = (e.clientX - 60) + 'px';
-            pulso.style.top = (e.clientY - 60) + 'px';
-            intro.appendChild(pulso);
-            setTimeout(() => pulso.remove(), 700);
+            // ---- Olas de corazones ----
+            const cantidad = 12;
+            for (let i = 0; i < cantidad; i++) {
+                const c = document.createElement('div');
+                c.classList.add('ola-corazon');
+                c.textContent = '❤';
 
+                // Posición inicial cerca del corazón
+                const startX = (window.innerWidth / 2) + (Math.random() * 60 - 30);
+                const startY = (window.innerHeight / 2) + (Math.random() * 60 - 30);
+
+                c.style.left = startX + 'px';
+                c.style.top = startY + 'px';
+
+                // Destino aleatorio hacia arriba
+                const tx = (Math.random() * 260 - 130) + 'px';
+                const ty = (-Math.random() * 260 - 80) + 'px';
+                const rot = (Math.random() * 80 - 40) + 'deg';
+
+                c.style.setProperty('--tx', tx);
+                c.style.setProperty('--ty', ty);
+                c.style.setProperty('--rot', rot);
+
+                c.style.animationDelay = (Math.random() * 0.2) + 's';
+                c.style.fontSize = (Math.random() * 1.2 + 1.2) + 'rem';
+
+                intro.appendChild(c);
+                setTimeout(() => c.remove(), 1800);
+            }
+
+            // ---- El corazón crece ----
             const escala = 1 + toques * 0.55;
             corazon.style.transform = `scale(${escala})`;
 
-            const frasesToque = [
-                'Toca el corazón',
-                'Un poco más...',
-                'Casi...',
-                'Sigue tocando ❤',
-                '¡Último toque!'
-            ];
+            // ---- Texto ----
             introTip.textContent = frasesToque[Math.min(toques, frasesToque.length - 1)];
 
+            // ---- Al llegar a 5, se revela la página ----
             if (toques >= MAX_TOQUES) {
                 setTimeout(() => {
                     intro.classList.add('oculto');
@@ -587,7 +629,7 @@
             }
         });
 
-        // ====== CARRUSEL (18 fotos automático) ======
+        // ====== CARRUSEL ======
         const carrusel = document.getElementById('carrusel');
         const dotsContainer = document.getElementById('dots');
         const prevBtn = document.getElementById('prevBtn');
